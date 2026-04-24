@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Serviços - Septem Phoenix</title>
+    <style>
+        /* Animação da Abertura */
+        #splash-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20000;
+            transition: opacity 1s ease;
+        }
+        .splash-content {
+            text-align: center;
+            color: #d4af37;
+            font-family: 'Helvetica', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.7; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1); text-shadow: 0 0 20px #d4af37; }
+        }
+
+        /* Estrutura Principal */
+        body { 
+            font-family: 'Helvetica', 'Arial', sans-serif; 
+            background-color: #0a0a0a; 
+            color: #ffffff; 
+            padding: 40px; 
+            padding-bottom: 80px; 
+            line-height: 1.8; 
+            max-width: 800px; 
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 { 
+            color: #d4af37; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+        }
+
+        .header { text-align: center; margin-bottom: 50px; }
+        
+        .hero-img { 
+            width: 100%; max-width: 600px; 
+            display: block; margin: 0 auto 30px; 
+            border-radius: 15px;
+            filter: saturate(1.2) brightness(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); 
+            transition: all 0.5s ease;
+        }
+        .hero-img:hover {
+            transform: scale(1.02) perspective(1000px) rotateX(5deg);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .divider-img { 
+            width: 100%; max-width: 400px; 
+            display: block; margin: 40px auto; 
+            border: 2px solid #d4af37;
+            filter: contrast(1.1) brightness(1.2);
+            transition: all 0.5s ease;
+        }
+        .divider-img:hover {
+            transform: rotateY(15deg) scale(1.05);
+        }
+
+        .section { 
+            margin-bottom: 40px; 
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03); 
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #151515; }
+        th, td { border: 1px solid #444; padding: 15px; text-align: left; color: #ffffff; }
+        th { background-color: #252525; color: #d4af37; text-transform: uppercase; }
+
+        .contact-box { text-align: center; margin-top: 30px; }
+        
+        .btn-agenda {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #d4af37;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-whatsapp {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #25D366; 
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-instagram {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #C13584; 
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-agenda:hover {
+            transform: scale(1.05);
+            background-color: #f1c40f;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .btn-whatsapp:hover { transform: scale(1.05); background-color: #128C7E; }
+        .btn-instagram:hover { transform: scale(1.05); background-color: #833AB4; }
+
+        .disclaimer { font-size: 0.8rem; color: #888; font-style: italic; margin-top: 10px; }
+
+        .watermark {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: #d4af37;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            border-top: 1px solid #d4af37;
+            z-index: 9999;
+            text-transform: uppercase;
+        }
+    </style>
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                setTimeout(function() { splash.style.display = 'none'; }, 1000);
+            }, 3000);
+        });
+
+        function iniciarReserva() {
+            window.open('https://invoice.infinitepay.io/plans/joo_antnio_gonal/1vNyWI67Mn', '_blank');
+            window.open('https://wa.me/5598984922771?text=Olá!%20Acabei%20de%20clicar%20em%20reservar%20pelo%20catálogo.%20Estou%20realizando%20o%20pagamento%20agora.', '_blank');
+        }
+
+        function iniciarContatoServico(servico) {
+            const msg = encodeURIComponent(`Olá! Gostaria de saber mais sobre o serviço de ${servico}.`);
+            window.open(`https://wa.me/5598984922771?text=${msg}`, '_blank');
+        }
+    </script>
+</head>
+<body>
+    <div id="splash-screen">
+        <div class="splash-content">
+            <h1>BY AC7 🐦‍🔥🔮VII</h1>
+        </div>
+    </div>
+
+    <div class="header">
+        <img src="https://i.postimg.cc/MTR42Wfb/IMG-20260423-WA0000.jpg" 
+        alt="Logo Anthônnye Cruz" class="hero-img">
+        <p style="font-size: 1.2rem; letter-spacing: 5px; color: #d4af37;">Mystic & Ascension</p>
+    </div>
+    
+    <div class="section">
+        <h2>1. Estética & Identidade</h2>
+        <p>Não criamos apenas logotipos; criamos ícones de autoridade.</p>
+        <ul>
+            <li>Branding & Rebranding</li>
+            <li>Direção de Arte e Estilo</li>
+            <li>Design de Materiais e Papelaria</li>
+        </ul>
+        <button class="btn-agenda" onclick="iniciarContatoServico('Estética & Identidade')">Solicitar Estética</button>
+    </div>
+
+    <img src="https://i.postimg.cc/zGKRg6Wb/AISelect-20260423-134819-Samsung-Internet.jpg" alt="Septem Phoenix Fênix" class="divider-img">
+
+    <div class="section">
+        <h2>2. Produção de Conteúdo</h2>
+        <p>Transformamos sua mensagem em ativos de alto valor.</p>
+        <ul>
+            <li>Estratégia Editorial</li>
+            <li>Produção Audiovisual (Edição e Roteiro)</li>
+            <li>Copywriting Estratégico</li>
+        </ul>
+        <button class="btn-agenda" onclick="iniciarContatoServico('Produção de Conteúdo')">Solicitar Conteúdo</button>
+    </div>
+
+    <div class="section">
+        <h2>3. Arquitetura de Software</h2>
+        <p>A base sólida que sustenta a sua visão.</p>
+        <ul>
+            <li>Desenvolvimento Web e Aplicações</li>
+            <li>Automação de Processos</li>
+            <li>Consultoria Tecnológica e Sustentação</li>
+        </ul>
+        <button class="btn-agenda" onclick="iniciarContatoServico('Arquitetura de Software')">Solicitar Software</button>
+    </div>
+
+    <div class="section">
+        <h2>Resumo de Entregas</h2>
+        <table>
+            <tr><th>Pilar</th><th>Foco</th><th>Entrega</th></tr>
+            <tr><td>Estética</td><td>Imagem</td><td>Brandbook</td></tr>
+            <tr><td>Conteúdo</td><td>Conexão</td><td>Calendário & Vídeos</td></tr>
+            <tr><td>Software</td><td>Escala</td><td>Sites & Automação</td></tr>
+        </table>
+    </div>
+
+    <div class="section contact-box">
+        <h2>Contato & Agendamento</h2>
+        <p>Escolha uma forma de falar conosco:</p>
+        <a href="https://wa.me/5598984922771" class="btn-whatsapp" target="_blank">WhatsApp</a>
+        <a href="https://www.instagram.com/ac_trancista7?igsh=MWpxajVxNmVidGNwcA==" class="btn-instagram" target="_blank">Instagram</a>
+        <p style="margin-top: 15px;"><strong>Ou pelo e-mail:</strong> sentemphoenixvii@gmail.com</p>
+    </div>
+
+    <div class="section contact-box">
+        <h2>Reserva de Atendimento</h2>
+        <p>Para confirmar seu horário, clique abaixo:</p>
+        <button class="btn-agenda" style="background-color: #d4af37;" onclick="iniciarReserva()">Efetuar Reserva e Notificar</button>
+        <p class="disclaimer">(O valor final terá ajustes*)</p>
+    </div>
+
+    <div class="watermark">BY AC7 🐦‍🔥🔮VII</div>
+</body>
+</html>
